@@ -169,9 +169,9 @@ export default function SignupForm() {
           </div>
         </div>
 
-        {/* Right Form Card */}
+        {/* Right Form Card - Apple style frosted translucent glassmorphism */}
         <div className="lg:col-span-7 w-full max-w-xl mx-auto lg:max-w-none">
-          <div className="bg-[#10170e]/95 backdrop-blur-md border border-[#84cc16]/25 hover:border-[#84cc16]/40 rounded-2xl p-7 sm:p-9 shadow-2xl transition-all duration-300 relative group/box">
+          <div className="bg-white/[0.04] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 hover:border-white/25 rounded-3xl p-7 sm:p-9 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.15)] transition-all duration-300 relative group/box">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-[#84cc16]/20 text-[#bef264] mx-auto flex items-center justify-center border border-[#84cc16]/40 animate-bounce">
@@ -208,7 +208,7 @@ export default function SignupForm() {
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   <button
                     type="button"
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/10 bg-[#162113] hover:bg-[#1d2d1a] hover:border-[#84cc16]/40 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 text-[#f1f5ee] text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer group/gh"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] hover:border-white/30 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 text-[#f1f5ee] text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer group/gh backdrop-blur-md"
                   >
                     <svg className="w-4 h-4 fill-current text-white group-hover/gh:scale-110 transition-transform duration-200" viewBox="0 0 24 24">
                       <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -218,7 +218,7 @@ export default function SignupForm() {
 
                   <button
                     type="button"
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/10 bg-[#162113] hover:bg-[#1d2d1a] hover:border-[#84cc16]/40 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 text-[#f1f5ee] text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer group/gg"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] hover:border-white/30 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 text-[#f1f5ee] text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer group/gg backdrop-blur-md"
                   >
                     <svg className="w-4 h-4 group-hover/gg:scale-110 transition-transform duration-200" viewBox="0 0 24 24">
                       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -232,8 +232,8 @@ export default function SignupForm() {
 
                 {/* Subtle Divider */}
                 <div className="relative flex items-center justify-center mb-6">
-                  <div className="border-t border-[#84cc16]/15 w-full" />
-                  <span className="bg-[#10170e] px-3 text-[11px] font-mono uppercase tracking-wider text-[#86a37b] absolute">
+                  <div className="border-t border-white/10 w-full" />
+                  <span className="bg-[#0e140d]/80 px-3 text-[11px] font-mono uppercase tracking-wider text-white/50 absolute rounded-full backdrop-blur-md border border-white/5">
                     or with work email
                   </span>
                 </div>
@@ -250,7 +250,7 @@ export default function SignupForm() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Sarah Jenkins"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#84cc16]/25 bg-[#090d08] text-[#f1f5ee] placeholder:text-white/30 hover:border-[#84cc16]/50 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/30 focus:border-[#a3e635] transition-all duration-200"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f1f5ee] placeholder:text-white/30 hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/40 focus:bg-white/[0.07] backdrop-blur-md transition-all duration-200"
                       />
                     </div>
 
@@ -264,7 +264,7 @@ export default function SignupForm() {
                         value={formData.workEmail}
                         onChange={(e) => setFormData({ ...formData, workEmail: e.target.value })}
                         placeholder="s.jenkins@vanguard.io"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#84cc16]/25 bg-[#090d08] text-[#f1f5ee] placeholder:text-white/30 hover:border-[#84cc16]/50 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/30 focus:border-[#a3e635] transition-all duration-200"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f1f5ee] placeholder:text-white/30 hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/40 focus:bg-white/[0.07] backdrop-blur-md transition-all duration-200"
                       />
                     </div>
                   </div>
@@ -280,7 +280,7 @@ export default function SignupForm() {
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder="Vanguard Cloud Systems"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#84cc16]/25 bg-[#090d08] text-[#f1f5ee] placeholder:text-white/30 hover:border-[#84cc16]/50 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/30 focus:border-[#a3e635] transition-all duration-200"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f1f5ee] placeholder:text-white/30 hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/40 focus:bg-white/[0.07] backdrop-blur-md transition-all duration-200"
                       />
                     </div>
 
@@ -291,13 +291,13 @@ export default function SignupForm() {
                       <select
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#84cc16]/25 bg-[#090d08] text-[#f1f5ee] hover:border-[#84cc16]/50 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/30 focus:border-[#a3e635] transition-all duration-200 cursor-pointer font-medium"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f1f5ee] hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/40 focus:bg-[#121c10] backdrop-blur-md transition-all duration-200 cursor-pointer font-medium"
                       >
-                        <option value="DevOps / SRE">DevOps / SRE</option>
-                        <option value="Platform Engineer">Platform Engineer</option>
-                        <option value="Infrastructure Lead">Infrastructure Lead</option>
-                        <option value="Software Engineer">Software Engineer</option>
-                        <option value="Engineering Director">Engineering Director</option>
+                        <option value="DevOps / SRE" className="bg-[#0c120a] text-white">DevOps / SRE</option>
+                        <option value="Platform Engineer" className="bg-[#0c120a] text-white">Platform Engineer</option>
+                        <option value="Infrastructure Lead" className="bg-[#0c120a] text-white">Infrastructure Lead</option>
+                        <option value="Software Engineer" className="bg-[#0c120a] text-white">Software Engineer</option>
+                        <option value="Engineering Director" className="bg-[#0c120a] text-white">Engineering Director</option>
                       </select>
                     </div>
                   </div>
@@ -312,10 +312,10 @@ export default function SignupForm() {
                           key={size}
                           type="button"
                           onClick={() => setFormData({ ...formData, teamSize: size })}
-                          className={`py-2 px-3 rounded-lg text-xs font-mono font-semibold border text-center transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 ${
+                          className={`py-2 px-3 rounded-xl text-xs font-mono font-semibold border text-center transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 backdrop-blur-md ${
                             formData.teamSize === size
-                              ? "border-[#84cc16] bg-[#84cc16]/20 text-[#bef264] shadow-xs"
-                              : "border-white/10 bg-[#090d08] text-[#c2d6b8] hover:border-[#84cc16]/50 hover:text-[#f1f5ee]"
+                              ? "border-white/40 bg-white/20 text-white shadow-sm"
+                              : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
                           }`}
                         >
                           {size}
@@ -329,7 +329,7 @@ export default function SignupForm() {
                       <label className="block text-xs font-semibold text-[#f1f5ee] group-hover/field:text-[#a3e635] transition-colors">
                         Master Password
                       </label>
-                      <span className="text-[11px] font-mono font-medium text-[#86a37b]">8+ chars</span>
+                      <span className="text-[11px] font-mono font-medium text-white/50">8+ chars</span>
                     </div>
                     <div className="relative">
                       <input
@@ -338,12 +338,12 @@ export default function SignupForm() {
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                         placeholder="••••••••••••"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#84cc16]/25 bg-[#090d08] text-[#f1f5ee] placeholder:text-white/30 hover:border-[#84cc16]/50 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/30 focus:border-[#a3e635] transition-all duration-200 pr-10 font-mono"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f1f5ee] placeholder:text-white/30 hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/40 focus:bg-white/[0.07] backdrop-blur-md transition-all duration-200 pr-10 font-mono"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#86a37b] hover:text-[#bef264] transition-all duration-150 cursor-pointer"
+                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/50 hover:text-white transition-all duration-150 cursor-pointer"
                         aria-label="Toggle password visibility"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -374,11 +374,11 @@ export default function SignupForm() {
                     </label>
                   </div>
 
-                  {/* Primary CTA with Olive to Emerald vibrant gradient */}
+                  {/* Primary CTA - Apple translucent glowing button */}
                   <button
                     type="submit"
                     disabled={loading || !formData.agreeToTerms}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#4d7c0f] via-[#65a30d] to-[#4d7c0f] hover:from-[#3d5a2e] hover:via-[#4d7c0f] hover:to-[#3d5a2e] text-white text-sm font-semibold tracking-tight shadow-md shadow-[#4d7c0f]/25 hover:shadow-xl hover:shadow-[#4d7c0f]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed group/cta"
+                    className="w-full py-3 px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 hover:border-white/40 text-white text-sm font-semibold tracking-tight shadow-[0_4px_20px_rgba(255,255,255,0.15)] hover:shadow-[0_6px_25px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed group/cta backdrop-blur-xl"
                   >
                     {loading ? (
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
