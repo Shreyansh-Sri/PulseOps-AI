@@ -1,5 +1,6 @@
 # PulseOps AI ⚡ — Autonomous Incident Intelligence & SRE Copilot
 
+
 PulseOps AI is an intelligent DevOps dashboard designed to eliminate manual log analysis during production failures. By pairing real-time telemetry monitoring with Google Gemini AI models, PulseOps AI automatically diagnoses root causes, estimates business impact, suggests targeted remediations, and dispatches multi-channel alerts to your engineering team.
 
 ---
