@@ -167,3 +167,51 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(101, 163, 13, 0.45);
 }
+
+/* Dashboard Hover Effects */
+.dash-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(132, 204, 22, 0.45) !important;
+  box-shadow: 0 10px 28px -8px rgba(132, 204, 22, 0.18), 0 0 0 1px rgba(132, 204, 22, 0.12);
+}
+
+.dash-row {
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.dash-row:hover {
+  background-color: rgba(132, 204, 22, 0.06) !important;
+  border-color: rgba(132, 204, 22, 0.35) !important;
+  transform: translateX(2px);
+}
+
+.dash-tab {
+  transition: all 0.18s ease;
+}
+
+.dash-tab:hover {
+  background-color: rgba(132, 204, 22, 0.12) !important;
+  color: #bef264 !important;
+  border-color: rgba(132, 204, 22, 0.35) !important;
+}
+
+.dash-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
+}
+
+.dash-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 4px 14px -2px rgba(132, 204, 22, 0.25);
+}
+
+.dash-btn:active {
+  transform: translateY(0);
+}

@@ -257,6 +257,7 @@ function Row({
           {onInspect && (
             <button
               type="button"
+              className="dash-btn"
               onClick={(e) => {
                 e.stopPropagation();
                 onInspect();
@@ -632,7 +633,7 @@ function NotificationsTab({ log }: { log: NotifLog[] }) {
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10 }}>
           {HOW_IT_WORKS.map((step, i) => (
-            <div key={step.title} style={{ background: "var(--bg-darker, #eef1eb)", border: "1px solid var(--border)", borderRadius: 8, padding: "16px 14px", position: "relative" }}>
+            <div key={step.title} className="dash-card" style={{ background: "var(--bg-darker, #0d140b)", border: "1px solid var(--border)", borderRadius: 8, padding: "16px 14px", position: "relative" }}>
               {i < HOW_IT_WORKS.length - 1 && (
                 <span style={{ position: "absolute", right: -14, top: "50%", transform: "translateY(-50%)", fontSize: 14, color: "var(--border)", zIndex: 1 }}>→</span>
               )}
@@ -940,6 +941,7 @@ export default function Dashboard() {
           {TABS.map(t => (
             <button
               key={t.id}
+              className="dash-tab"
               onClick={() => setTab(t.id)}
               style={{
                 padding: "10px 18px",
