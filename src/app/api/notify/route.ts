@@ -2,7 +2,21 @@
 // Sends Slack and/or Email alerts for broken pipelines, Kubernetes crashes, and cost spikes.
 // Body: { id, project, stage, severity, status, root_cause, fix, time, channel?: 'all' | 'slack' | 'email', email?: string }
 
-import { sendIncidentEmail } from "@/lib/mailer";
+import { sendIncidentEmail, getMailStatus } from "@/lib/mailer";
+
+export async function GET() {
+  const mail = getMailStatus();
+  const webhookUrl = process.env.SLACK_WEBHOOK_URL;
+  const slackConfigured = Boolean(
+    webhookUrl && webhookUrl.startsWith("http") && !webhookUrl.includes("YOUR/WEBHOOK")
+  );
+
+  return Response.json({
+    ok: true,
+    mail,
+    slack: { configured: slackConfigured },
+  });
+}
 
 export async function POST(request: Request) {
   let body: {
@@ -123,10 +137,17 @@ export async function POST(request: Request) {
     }
   }
 
-  return Response.json({
-    ok: true,
-    message: "Alert dispatched successfully.",
-    dispatched_at: new Date().toISOString(),
-    results,
-  });
+  const allOk = Object.values(results).every(
+    (r) => typeof r === "object" && r !== null && (r as { ok?: boolean }).ok !== false
+  );
+
+  return Response.json(
+    {
+      ok: allOk,
+      message: allOk ? "Alert dispatched successfully." : "One or more alert channels failed.",
+      dispatched_at: new Date().toISOString(),
+      results,
+    },
+    { status: allOk ? 200 : 207 }
+  );
 }

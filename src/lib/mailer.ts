@@ -13,6 +13,46 @@ export interface IncidentEmailPayload {
   time: string;
 }
 
+export interface MailStatus {
+  configured: boolean;
+  provider: "resend" | "smtp" | "simulated";
+  recipientConfigured: boolean;
+  from: string;
+}
+
+export function getMailStatus(): MailStatus {
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
+  const recipient = (process.env.ALERT_EMAIL_RECIPIENT || process.env.SMTP_TO)?.trim();
+
+  if (resendApiKey) {
+    return {
+      configured: true,
+      provider: "resend",
+      recipientConfigured: Boolean(recipient),
+      from: process.env.RESEND_FROM_EMAIL || "alerts@pulseops.dev",
+    };
+  }
+
+  if (smtpHost && smtpUser && smtpPass) {
+    return {
+      configured: true,
+      provider: "smtp",
+      recipientConfigured: Boolean(recipient || smtpUser),
+      from: process.env.SMTP_FROM || smtpUser,
+    };
+  }
+
+  return {
+    configured: false,
+    provider: "simulated",
+    recipientConfigured: Boolean(recipient),
+    from: "alerts@pulseops.dev",
+  };
+}
+
 export async function sendIncidentEmail(payload: IncidentEmailPayload) {
   const recipient = payload.to || process.env.ALERT_EMAIL_RECIPIENT || process.env.SMTP_TO;
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -97,16 +137,16 @@ export async function sendIncidentEmail(payload: IncidentEmailPayload) {
     </html>
   `;
 
-  // 1. If Resend API key is configured
-  if (resendApiKey && resendApiKey.trim() !== "") {
+  if (resendApiKey?.trim()) {
     const resend = new Resend(resendApiKey);
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || "alerts@pulseops.dev",
       to: recipient || "operator@company.com",
       subject: `[PulseOps AI] ${payload.severity.toUpperCase()} Incident Alert: ${payload.project} (${payload.incidentId})`,
       html: htmlContent,
     });
-    return { ok: true, provider: "resend", details: data };
+    if (error) return { ok: false, provider: "resend", error: error.message };
+    return { ok: true, provider: "resend", messageId: data?.id };
   }
 
   // 2. If SMTP is configured
