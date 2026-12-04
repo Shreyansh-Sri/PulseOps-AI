@@ -69,30 +69,23 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <div style={{ display: "flex", gap: "2rem", alignItems: "center" }} className="desktop-nav">
+        <div style={{ display: "flex", gap: "1rem", alignItems: "center" }} className="desktop-nav">
           {links.map(l => (
-            <Link key={l.label} href={l.href} style={{
+            <Link key={l.label} href={l.href} className="dash-tab" style={{
               color: "var(--muted)",
               textDecoration: "none",
               fontSize: 14,
               fontWeight: 500,
-              transition: "all 0.2s",
               position: "relative",
-              padding: "4px 0",
-            }}
-              onMouseEnter={e => {
-                e.currentTarget.style.color = "var(--text)";
-                e.currentTarget.style.textShadow = "0 0 10px rgba(163,230,53,0.3)";
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.color = "var(--muted)";
-                e.currentTarget.style.textShadow = "none";
-              }}
-            >{l.label}</Link>
+              padding: "6px 12px",
+              borderRadius: 8,
+              border: "1px solid transparent",
+            }}>{l.label}</Link>
           ))}
 
           <Link
             href="/signup"
+            className="dash-btn"
             style={{
               padding: "7px 18px",
               borderRadius: "8px",
@@ -102,15 +95,6 @@ export default function Navbar() {
               fontWeight: 600,
               textDecoration: "none",
               boxShadow: "0 2px 10px rgba(101, 163, 13, 0.25)",
-              transition: "all 0.2s ease",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.boxShadow = "0 4px 14px rgba(101, 163, 13, 0.35)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 2px 10px rgba(101, 163, 13, 0.25)";
             }}
           >
             Get Started
@@ -132,9 +116,9 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div style={{
-          borderTop: "1px solid rgba(0,0,0,0.06)",
+          borderTop: "1px solid rgba(101, 163, 13, 0.2)",
           padding: "1.25rem 0",
-          background: "rgba(246, 248, 244, 0.98)",
+          background: "rgba(9, 13, 8, 0.96)",
           backdropFilter: "blur(20px)",
         }}>
           {links.map(l => (
