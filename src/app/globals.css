@@ -2,29 +2,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark Cyber-Ops / SRE Terminal Palette */
-  --bg: #090d08;
-  --bg-darker: #0d140b;
-  --surface: rgba(18, 27, 15, 0.75);
-  --surface-hover: rgba(26, 38, 21, 0.9);
-  --surface2: #131c10;
-  --border: rgba(101, 163, 13, 0.22);
-  --border-highlight: rgba(132, 204, 22, 0.45);
+  /* Deep Obsidian & Cyber-Emerald Ops Palette */
+  --bg: #070b10;
+  --bg-darker: #0b1118;
+  --surface: rgba(15, 23, 34, 0.78);
+  --surface-hover: rgba(22, 34, 48, 0.92);
+  --surface2: #111a24;
+  --border: rgba(16, 185, 129, 0.22);
+  --border-highlight: rgba(52, 211, 153, 0.45);
 
-  /* Olive & Lime Neon Accents */
-  --primary: #84cc16;
-  --primary-glow: rgba(132, 204, 22, 0.25);
-  --olive: #a3e635;
-  --olive-glow: rgba(163, 230, 53, 0.2);
-  --sage: #bef264;
-  --sage-glow: rgba(190, 242, 100, 0.15);
-  --emerald: #119c52;
-  --emerald-glow: rgba(16, 185, 129, 0.2);
+  /* Emerald & Cyan Accents */
+  --primary: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --olive: #34d399;
+  --olive-glow: rgba(52, 211, 153, 0.2);
+  --sage: #6ee7b7;
+  --sage-glow: rgba(110, 231, 183, 0.15);
+  --emerald: #06b6d4;
+  --emerald-glow: rgba(6, 182, 212, 0.2);
 
-  --text: #f1f5ee;
-  --text-secondary: #c2d6b8;
-  --muted: #86a37b;
-  --accent: #a3e635;
+  --text: #f0f6fc;
+  --text-secondary: #b8c7d9;
+  --muted: #7d93ad;
+  --accent: #34d399;
 }
 
 * {
