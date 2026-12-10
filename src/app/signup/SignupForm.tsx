@@ -405,15 +405,15 @@ export default function SignupForm() {
       </main>
 
       {/* Subtle Engineered Footer */}
-      <footer className="w-full border-t border-[#65a30d]/15 bg-[#f6f8f4] py-6 text-xs text-[#6b8560]">
+      <footer className="w-full border-t border-white/10 bg-[#070b10]/90 py-6 text-xs text-[#7d93ad]">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="font-mono text-[11px] text-[#6b8560]">
+          <div className="font-mono text-[11px] text-[#7d93ad]">
             &copy; {new Date().getFullYear()} PulseOps AI Inc. &middot; Telemetry Reliability Platform
           </div>
           <div className="flex items-center gap-6 font-medium">
-            <Link href="#" className="hover:text-[#4d7c0f] hover:underline decoration-[#65a30d]/40 transition-all">Security Whitepaper</Link>
-            <Link href="#" className="hover:text-[#4d7c0f] hover:underline decoration-[#65a30d]/40 transition-all">API Docs</Link>
-            <Link href="#" className="hover:text-[#4d7c0f] hover:underline decoration-[#65a30d]/40 transition-all">System Health 99.99%</Link>
+            <Link href="#" className="hover:text-[#34d399] hover:underline decoration-[#10b981]/40 transition-all">Security Whitepaper</Link>
+            <Link href="#" className="hover:text-[#34d399] hover:underline decoration-[#10b981]/40 transition-all">API Docs</Link>
+            <Link href="#" className="hover:text-[#34d399] hover:underline decoration-[#10b981]/40 transition-all">System Health 99.99%</Link>
           </div>
         </div>
       </footer>
