@@ -36,38 +36,38 @@ export default function SignupForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090d08] text-[#f1f5ee] flex flex-col justify-between selection:bg-[#bef264] selection:text-[#090d08] relative overflow-hidden font-sans">
-      {/* Precision grid pattern aligned with global tokens */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-40"
+    <div className="min-h-screen bg-[#070b10] text-[#f0f6fc] flex flex-col justify-between selection:bg-[#34d399] selection:text-[#070b10] relative overflow-hidden font-sans">
+      {/* Precision grid pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-35"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(132, 204, 22, 0.12) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(132, 204, 22, 0.12) 1px, transparent 1px)
+            linear-gradient(to right, rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(16, 185, 129, 0.1) 1px, transparent 1px)
           `,
           backgroundSize: '36px 36px',
         }}
       />
-      {/* Soft atmospheric olive glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] bg-gradient-to-b from-[#84cc16]/15 via-[#a3e635]/5 to-transparent blur-3xl pointer-events-none" />
+      {/* Soft atmospheric emerald-cyan glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] bg-gradient-to-b from-[#10b981]/15 via-[#06b6d4]/5 to-transparent blur-3xl pointer-events-none" />
 
       {/* Navigation Header */}
-      <header className="w-full border-b border-[#65a30d]/25 bg-[#090d08]/85 backdrop-blur-md sticky top-0 z-20">
+      <header className="w-full border-b border-white/10 bg-[#070b10]/85 backdrop-blur-md sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4d7c0f] to-[#84cc16] text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-[#4d7c0f]/25 group-hover:scale-105 group-hover:shadow-md group-hover:shadow-[#4d7c0f]/35 transition-all duration-300">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#059669] to-[#10b981] text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-[#10b981]/25 group-hover:scale-105 group-hover:shadow-md group-hover:shadow-[#10b981]/35 transition-all duration-300">
               <span className="font-mono text-xs tracking-tighter">PO</span>
             </div>
-            <span className="font-['Space_Grotesk'] font-bold text-[#f1f5ee] tracking-tight text-lg group-hover:text-[#a3e635] transition-colors duration-200">
-              Pulse<span className="text-[#84cc16] group-hover:text-[#bef264] transition-colors duration-200">Ops</span>
+            <span className="font-['Space_Grotesk'] font-bold text-[#f0f6fc] tracking-tight text-lg group-hover:text-[#34d399] transition-colors duration-200">
+              Pulse<span className="text-[#10b981] group-hover:text-[#6ee7b7] transition-colors duration-200">Ops</span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-3 text-sm text-[#86a37b]">
+          <div className="flex items-center gap-3 text-sm text-[#7d93ad]">
             <span className="hidden sm:inline">Already registered?</span>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#84cc16]/30 bg-[#131c10] hover:bg-[#1a2615] hover:border-[#84cc16]/60 hover:text-[#bef264] hover:shadow-sm text-[#a3e635] font-semibold transition-all duration-200 group"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#10b981]/30 bg-[#0b1118] hover:bg-[#111a24] hover:border-[#34d399]/60 hover:text-[#6ee7b7] hover:shadow-sm text-[#34d399] font-semibold transition-all duration-200 group"
             >
               <span>Sign in</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
