@@ -81,8 +81,8 @@ export default function SignupForm() {
         {/* Left Column */}
         <div className="lg:col-span-5 flex flex-col gap-8 lg:pt-2">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#84cc16]/12 border border-[#84cc16]/25 text-[#bef264] text-xs font-mono font-semibold tracking-tight hover:bg-[#84cc16]/20 hover:border-[#84cc16]/40 transition-all duration-200 cursor-default">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#84cc16] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10b981]/12 border border-[#10b981]/30 text-[#6ee7b7] text-xs font-mono font-semibold tracking-tight hover:bg-[#10b981]/20 hover:border-[#34d399]/50 transition-all duration-200 cursor-default">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
               <span>PULSEOPS_ENTERPRISE_TRIAL</span>
             </div>
             
@@ -374,11 +374,11 @@ export default function SignupForm() {
                     </label>
                   </div>
 
-                  {/* Primary CTA - Apple translucent glowing button */}
+                  {/* Primary CTA - Crisp Emerald to Cyan gradient */}
                   <button
                     type="submit"
                     disabled={loading || !formData.agreeToTerms}
-                    className="w-full py-3 px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 hover:border-white/40 text-white text-sm font-semibold tracking-tight shadow-[0_4px_20px_rgba(255,255,255,0.15)] hover:shadow-[0_6px_25px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed group/cta backdrop-blur-xl"
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#06b6d4] hover:brightness-110 border border-[#34d399]/40 text-white text-sm font-semibold tracking-tight shadow-[0_4px_20px_rgba(16,185,129,0.28)] hover:shadow-[0_6px_26px_rgba(16,185,129,0.42)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed group/cta"
                   >
                     {loading ? (
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
