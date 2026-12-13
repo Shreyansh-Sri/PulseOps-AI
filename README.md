@@ -53,6 +53,7 @@ Modern production environments produce thousands of lines of logs every minute. 
 - **Slack Incoming Webhooks**: Dispatches rich incident cards directly into team channels (e.g. `#alerts`, `#sre-incidents`).
 - **Email Notifications**: Dual support for **Resend API** and standard **SMTP** (Gmail, SendGrid, Amazon SES, Mailgun).
 
+
 ### 5. Cyber-Ops Dark UI & Resiliency
 - High-contrast, dark terminal palette with custom CSS variables and subtle glow accents.
 - Built-in Next.js error boundary (`error.tsx`) and custom 404 page (`not-found.tsx`).
