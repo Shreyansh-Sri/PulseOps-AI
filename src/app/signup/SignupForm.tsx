@@ -4,12 +4,23 @@ import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Check, ArrowRight } from "lucide-react";
 
+const INPUT_CLASS =
+  "w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out";
+
+const DEPARTMENTS = [
+  "Computer Science",
+  "Information Technology",
+  "Electronics",
+  "Mechanical",
+  "Business",
+];
+
 export default function SignupForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     studentId: "",
-    department: "Computer Science",
+    department: DEPARTMENTS[0],
     password: "",
   });
 
@@ -50,65 +61,90 @@ export default function SignupForm() {
             </h1>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Full Name"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out"
-              />
-
-              <input
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="University Email"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out"
-              />
-
-              <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-[#b8c7d9]">
+                  Full Name
+                </label>
                 <input
                   type="text"
                   required
-                  value={formData.studentId}
-                  onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
-                  placeholder="Student ID"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="Aarav Sharma"
+                  className={INPUT_CLASS}
                 />
-
-                <select
-                  value={formData.department}
-                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out cursor-pointer"
-                >
-                  <option value="Computer Science" className="bg-[#0b1118] text-white">Computer Science</option>
-                  <option value="Information Technology" className="bg-[#0b1118] text-white">IT</option>
-                  <option value="Electronics" className="bg-[#0b1118] text-white">Electronics</option>
-                  <option value="Mechanical" className="bg-[#0b1118] text-white">Mechanical</option>
-                  <option value="Business" className="bg-[#0b1118] text-white">Business</option>
-                </select>
               </div>
 
-              <div className="relative">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-[#b8c7d9]">
+                  University Email
+                </label>
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type="email"
                   required
-                  minLength={8}
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="Password"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out pr-10"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="student@university.edu"
+                  className={INPUT_CLASS}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/45 hover:text-white transition-colors cursor-pointer"
-                  aria-label="Toggle password visibility"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3.5">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                    Student ID
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.studentId}
+                    onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
+                    placeholder="2026CS104"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                    Department
+                  </label>
+                  <select
+                    value={formData.department}
+                    onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                    className={`${INPUT_CLASS} cursor-pointer`}
+                  >
+                    {DEPARTMENTS.map((dept) => (
+                      <option key={dept} value={dept} className="bg-[#0b1118] text-white">
+                        {dept}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-[#b8c7d9]">
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    placeholder="••••••••"
+                    className={`${INPUT_CLASS} pr-10`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/45 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
 
               <button
