@@ -39,6 +39,7 @@ Modern production environments produce thousands of lines of logs every minute. 
 - **Telemetry Cards**: Live visibility into P99 Latency, Error Rates, MTTR (Mean Time to Resolution), and Infrastructure Health.
 - **Service Status Indicators**: Immediate visual indicators for primary microservices and pipelines.
 
+
 ### 2. Google Gemini-Powered Diagnostics
 - **Automated Root-Cause Analysis**: Sends contextual stack traces and logs to Google Gemini (`gemini-2.5` / `gemini-1.5-flash`).
 - **Impact Assessment**: Identifies affected services and user impact.
