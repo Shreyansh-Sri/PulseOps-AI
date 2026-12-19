@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Eye, EyeOff, Check, ArrowRight } from "lucide-react";
 
 const INPUT_CLASS =
-  "w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out";
+  "w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/35 hover:border-white/25 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out";
 
 const DEPARTMENTS = [
   "Computer Science",
@@ -39,7 +39,7 @@ export default function SignupForm() {
 
   return (
     <div className="min-h-screen bg-[#070b10] text-[#f0f6fc] flex items-center justify-center p-6 font-sans">
-      <div className="w-full max-w-md bg-white/[0.04] backdrop-blur-2xl border border-white/15 rounded-2xl p-7 sm:p-8 shadow-2xl transition-all duration-300 ease-out">
+      <div className="w-full max-w-md bg-white/[0.04] backdrop-blur-2xl border border-white/15 hover:border-white/20 rounded-2xl p-7 sm:p-8 shadow-2xl transition-all duration-500 ease-out">
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-11 h-11 rounded-xl bg-[#10b981]/15 text-[#34d399] mx-auto flex items-center justify-center border border-[#10b981]/30">
@@ -150,7 +150,7 @@ export default function SignupForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#06b6d4] hover:brightness-110 text-white text-sm font-semibold transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#06b6d4] hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold shadow-[0_4px_20px_rgba(16,185,129,0.22)] hover:shadow-[0_6px_24px_rgba(16,185,129,0.35)] transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
               >
                 {loading ? (
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
