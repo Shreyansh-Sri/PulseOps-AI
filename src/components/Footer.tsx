@@ -11,7 +11,7 @@ export default function Footer() {
         transform: "translateX(-50%)",
         width: 600,
         height: 1,
-        background: "linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.4), transparent)",
+        background: "linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), transparent)",
       }} />
 
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -23,18 +23,18 @@ export default function Footer() {
                 width: 32,
                 height: 32,
                 borderRadius: 8,
-                background: "linear-gradient(135deg, #65a30d, #a3e635)",
+                background: "linear-gradient(135deg, #059669, #10b981)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 0 16px rgba(101, 163, 13, 0.45)",
+                boxShadow: "0 0 16px rgba(16, 185, 129, 0.45)",
               }}>
                 <span style={{ color: "#ffffff", fontWeight: 800, fontSize: 16 }}>⚡</span>
               </div>
               <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.02em" }}>
                 <span style={{ color: "var(--text)" }}>Pulse</span>
-                <span style={{ color: "#a3e635" }}>Ops</span>
-                <span style={{ color: "#84cc16", marginLeft: 6, fontSize: 16 }}>AI</span>
+                <span style={{ color: "#34d399" }}>Ops</span>
+                <span style={{ color: "#10b981", marginLeft: 6, fontSize: 16 }}>AI</span>
               </div>
             </div>
             <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, maxWidth: 280 }}>
@@ -46,19 +46,19 @@ export default function Footer() {
             {
               title: "Product",
               links: [
-                { label: "CI/CD Pipeline Analysis", href: "#" },
-                { label: "Kubernetes Root Cause", href: "#" },
-                { label: "Cost Anomaly Detection", href: "#" },
-                { label: "Automated Postmortems", href: "#" },
+                { label: "CI/CD Pipeline Analysis", href: "/#pipeline" },
+                { label: "Kubernetes Root Cause", href: "/#kubernetes" },
+                { label: "Cost Anomaly Detection", href: "/#cost" },
+                { label: "Automated Postmortems", href: "/#postmortem" },
               ],
             },
             {
               title: "Integrations",
               links: [
-                { label: "GitLab CI/CD", href: "#" },
-                { label: "Kubernetes Clusters", href: "#" },
-                { label: "Slack Webhooks", href: "#" },
-                { label: "AWS / GCP Billing", href: "#" },
+                { label: "GitLab CI/CD", href: "/#pipeline" },
+                { label: "Kubernetes Clusters", href: "/#kubernetes" },
+                { label: "Slack Webhooks", href: "/#notifications" },
+                { label: "AWS / GCP Billing", href: "/#cost" },
               ],
             },
             {
@@ -67,7 +67,7 @@ export default function Footer() {
                 { label: "contact@pulseops.dev", href: "mailto:contact@pulseops.dev" },
                 { label: "X / Twitter (@PulseOpsAI)", href: "https://twitter.com" },
                 { label: "GitHub Repository", href: "https://github.com/Shreyansh-Sri/PulseOps-AI" },
-                { label: "Discord Community", href: "#" },
+                { label: "Student / Team Sign Up", href: "/signup" },
               ],
             },
           ].map(col => (
@@ -87,7 +87,7 @@ export default function Footer() {
                       transition: "all 0.2s ease",
                     }}
                     onMouseEnter={e => {
-                      e.currentTarget.style.color = "#84cc16";
+                      e.currentTarget.style.color = "#34d399";
                       e.currentTarget.style.paddingLeft = "4px";
                     }}
                     onMouseLeave={e => {
