@@ -38,8 +38,12 @@ export default function SignupForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b10] text-[#f0f6fc] flex items-center justify-center p-6 font-sans">
-      <div className="w-full max-w-md bg-white/[0.04] backdrop-blur-2xl border border-white/15 hover:border-white/20 rounded-2xl p-7 sm:p-8 shadow-2xl transition-all duration-500 ease-out">
+    <div className="min-h-screen bg-[#070b10] text-[#f0f6fc] flex items-center justify-center p-6 font-sans relative overflow-hidden">
+      {/* Soft ambient orbs so the Apple frosted-glass transparency is visible */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#10b981]/20 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#06b6d4]/20 blur-[120px] pointer-events-none" />
+
+      <div className="relative z-10 w-full max-w-md bg-white/[0.06] backdrop-blur-3xl backdrop-saturate-150 border border-white/20 hover:border-white/30 rounded-3xl p-7 sm:p-9 shadow-[0_20px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-500 ease-out">
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-11 h-11 rounded-xl bg-[#10b981]/15 text-[#34d399] mx-auto flex items-center justify-center border border-[#10b981]/30">
