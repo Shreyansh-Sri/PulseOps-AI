@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Eye, EyeOff, Check, ArrowRight } from "lucide-react";
 
 const INPUT_CLASS =
-  "w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/15 bg-white/[0.04] text-[#f0f6fc] placeholder:text-white/35 hover:border-white/25 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out";
+  "w-full px-3.5 py-2.5 text-sm rounded-xl border border-white/20 bg-transparent text-[#f0f6fc] placeholder:text-white/40 hover:border-white/35 focus:bg-white/[0.03] focus:outline-none focus:ring-2 focus:ring-[#10b981]/30 focus:border-[#34d399] transition-all duration-300 ease-out";
 
 const DEPARTMENTS = [
   "Computer Science",
@@ -43,7 +43,7 @@ export default function SignupForm() {
       <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#10b981]/20 blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#06b6d4]/20 blur-[120px] pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-md bg-white/[0.06] backdrop-blur-3xl backdrop-saturate-150 border border-white/20 hover:border-white/30 rounded-3xl p-7 sm:p-9 shadow-[0_20px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-500 ease-out">
+      <div className="relative z-10 w-full max-w-md bg-transparent backdrop-blur-md border border-white/20 hover:border-white/30 rounded-3xl p-7 sm:p-9 shadow-[0_8px_32px_rgba(0,0,0,0.25)] transition-all duration-500 ease-out">
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-11 h-11 rounded-xl bg-[#10b981]/15 text-[#34d399] mx-auto flex items-center justify-center border border-[#10b981]/30">
