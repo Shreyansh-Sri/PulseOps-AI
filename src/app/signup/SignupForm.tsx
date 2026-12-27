@@ -15,12 +15,26 @@ const DEPARTMENTS = [
   "Business",
 ];
 
+const YEARS = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
+
+function getPasswordStrength(pw: string): { label: string; color: string; width: string } {
+  if (!pw) return { label: "", color: "bg-transparent", width: "0%" };
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw) && pw.length >= 10) score++;
+  if (score <= 1) return { label: "Weak", color: "bg-red-400", width: "33%" };
+  if (score === 2) return { label: "Fair", color: "bg-amber-400", width: "66%" };
+  return { label: "Strong", color: "bg-emerald-400", width: "100%" };
+}
+
 export default function SignupForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     studentId: "",
     department: DEPARTMENTS[0],
+    year: YEARS[0],
     password: "",
   });
 
@@ -130,8 +144,37 @@ export default function SignupForm() {
 
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-[#b8c7d9]">
-                  Password
+                  Academic Year
                 </label>
+                <div className="grid grid-cols-4 gap-2">
+                  {YEARS.map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => setFormData({ ...formData, year: yr })}
+                      className={`py-2 px-2 rounded-xl text-xs font-medium border transition-all duration-200 cursor-pointer ${
+                        formData.year === yr
+                          ? "border-[#34d399]/60 bg-[#10b981]/15 text-[#6ee7b7]"
+                          : "border-white/15 bg-transparent text-white/60 hover:border-white/30 hover:text-white"
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                    Password
+                  </label>
+                  {formData.password && (
+                    <span className="text-[11px] font-medium text-white/60">
+                      {getPasswordStrength(formData.password).label}
+                    </span>
+                  )}
+                </div>
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
@@ -152,6 +195,14 @@ export default function SignupForm() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
+                {formData.password && (
+                  <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden mt-1.5">
+                    <div
+                      className={`h-full ${getPasswordStrength(formData.password).color} transition-all duration-300 ease-out`}
+                      style={{ width: getPasswordStrength(formData.password).width }}
+                    />
+                  </div>
+                )}
               </div>
 
               <button
