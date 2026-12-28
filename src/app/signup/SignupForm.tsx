@@ -79,8 +79,8 @@ export default function SignupForm() {
             </h1>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#b8c7d9]">
+              <div className="space-y-1.5 group/field">
+                <label className="block text-xs font-medium text-[#b8c7d9] group-hover/field:text-[#6ee7b7] transition-colors duration-200">
                   Full Name
                 </label>
                 <input
@@ -94,8 +94,8 @@ export default function SignupForm() {
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#b8c7d9]">
+              <div className="space-y-1.5 group/field">
+                <label className="block text-xs font-medium text-[#b8c7d9] group-hover/field:text-[#6ee7b7] transition-colors duration-200">
                   University Email
                 </label>
                 <input
@@ -152,7 +152,7 @@ export default function SignupForm() {
                       key={yr}
                       type="button"
                       onClick={() => setFormData({ ...formData, year: yr })}
-                      className={`py-2 px-2 rounded-xl text-xs font-medium border transition-all duration-200 cursor-pointer ${
+                      className={`py-2 px-2 rounded-xl text-xs font-medium border transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.97] ${
                         formData.year === yr
                           ? "border-[#34d399]/60 bg-[#10b981]/15 text-[#6ee7b7]"
                           : "border-white/15 bg-transparent text-white/60 hover:border-white/30 hover:text-white"
@@ -208,14 +208,14 @@ export default function SignupForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#06b6d4] hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold shadow-[0_4px_20px_rgba(16,185,129,0.22)] hover:shadow-[0_6px_24px_rgba(16,185,129,0.35)] transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                className="group/btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#06b6d4] hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold shadow-[0_4px_20px_rgba(16,185,129,0.22)] hover:shadow-[0_6px_24px_rgba(16,185,129,0.35)] transition-all duration-300 ease-out flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
               >
                 {loading ? (
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 ) : (
                   <>
                     <span>Sign Up</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
                   </>
                 )}
               </button>
