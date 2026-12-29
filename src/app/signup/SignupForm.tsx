@@ -42,13 +42,33 @@ export default function SignupForm() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+    try {
+      localStorage.setItem("pulseops_user_email", formData.email);
+      await fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: "SIGNUP",
+          project: `${formData.name} (${formData.studentId})`,
+          stage: `${formData.department} · ${formData.year}`,
+          severity: "low",
+          status: "resolved",
+          root_cause: `New student portal signup for ${formData.email}.`,
+          fix: "Account activated. Incident alerts will be sent to this email.",
+          time: "Just now",
+          channel: "email",
+          email: formData.email,
+        }),
+      });
+    } catch (err) {
+      console.error("Signup notification error:", err);
+    } finally {
       setLoading(false);
       setSubmitted(true);
-    }, 600);
+    }
   };
 
   return (
@@ -110,8 +130,8 @@ export default function SignupForm() {
               </div>
 
               <div className="grid grid-cols-2 gap-3.5">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                <div className="space-y-1.5 group/field">
+                  <label className="block text-xs font-medium text-[#b8c7d9] group-hover/field:text-[#6ee7b7] transition-colors duration-200">
                     Student ID
                   </label>
                   <input
@@ -124,8 +144,8 @@ export default function SignupForm() {
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                <div className="space-y-1.5 group/field">
+                  <label className="block text-xs font-medium text-[#b8c7d9] group-hover/field:text-[#6ee7b7] transition-colors duration-200">
                     Department
                   </label>
                   <select
@@ -164,9 +184,9 @@ export default function SignupForm() {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 group/field">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-medium text-[#b8c7d9]">
+                  <label className="block text-xs font-medium text-[#b8c7d9] group-hover/field:text-[#6ee7b7] transition-colors duration-200">
                     Password
                   </label>
                   {formData.password && (

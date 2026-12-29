@@ -859,6 +859,8 @@ export default function Dashboard() {
     const now = new Date();
     const sentAt = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
+    const userEmail = typeof window !== "undefined" ? localStorage.getItem("pulseops_user_email") || undefined : undefined;
+
     // Trigger backend notification API to send Email + Slack alerts
     fetch("/api/notify", {
       method: "POST",
@@ -873,6 +875,7 @@ export default function Dashboard() {
         fix: "Check dashboard diagnostic trace and apply recommended fix.",
         time: "Just now",
         channel: "all",
+        email: userEmail,
       }),
     }).catch(err => console.error("Notification dispatch error:", err));
 
