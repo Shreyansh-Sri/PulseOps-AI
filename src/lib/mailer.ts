@@ -137,12 +137,17 @@ export async function sendIncidentEmail(payload: IncidentEmailPayload) {
     </html>
   `;
 
+  const isSignup = payload.incidentId === "SIGNUP";
+  const subject = isSignup
+    ? `Welcome to PulseOps AI — Account active for ${payload.project}`
+    : `[${payload.severity.toUpperCase()}] ${payload.project} (${payload.incidentId}): ${payload.stage} — ${payload.status}`;
+
   if (resendApiKey?.trim()) {
     const resend = new Resend(resendApiKey);
     const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || "alerts@pulseops.dev",
       to: recipient || "operator@company.com",
-      subject: `[PulseOps AI] ${payload.severity.toUpperCase()} Incident Alert: ${payload.project} (${payload.incidentId})`,
+      subject,
       html: htmlContent,
     });
     if (error) return { ok: false, provider: "resend", error: error.message };
@@ -169,7 +174,7 @@ export async function sendIncidentEmail(payload: IncidentEmailPayload) {
     const info = await transporter.sendMail({
       from: process.env.SMTP_FROM || `"PulseOps Alerts" <${smtpUser}>`,
       to: recipient || smtpUser,
-      subject: `[PulseOps AI] ${payload.severity.toUpperCase()} Incident: ${payload.project} (${payload.incidentId})`,
+      subject,
       html: htmlContent,
     });
 
