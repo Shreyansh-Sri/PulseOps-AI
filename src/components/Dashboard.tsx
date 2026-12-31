@@ -1,5 +1,5 @@
 "use client";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import GeminiDiagnoseModal from "./GeminiDiagnoseModal";
 import LogInspectorDrawer from "./LogInspectorDrawer";
 import { Sparkles, Terminal } from "lucide-react";
@@ -883,6 +883,23 @@ export default function Dashboard() {
     setToasts(prev => [...prev, toast]);
     setTimeout(() => setToasts(prev => prev.filter(t => t.id !== toast.id)), 5000);
 
+    // Browser popup notification if site is already open
+    if (typeof window !== "undefined" && "Notification" in window) {
+      if (Notification.permission === "granted") {
+        new Notification(`PulseOps Alert: ${project}`, {
+          body: `[${severity.toUpperCase()}] ${incidentId} — Issue detected.`,
+        });
+      } else if (Notification.permission === "default") {
+        Notification.requestPermission().then((perm) => {
+          if (perm === "granted") {
+            new Notification(`PulseOps Alert: ${project}`, {
+              body: `[${severity.toUpperCase()}] ${incidentId} — Issue detected.`,
+            });
+          }
+        });
+      }
+    }
+
     setNotifLog(prev => [{
       id: ++logCounter, incidentId, project, severity, channel: "✉️ Email & 💬 Slack", sentAt,
     }, ...prev]);
@@ -891,6 +908,13 @@ export default function Dashboard() {
   const dismissToast = useCallback((id: number) => {
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
+
+  // Update browser tab title when active alerts/toasts are present
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.title = toasts.length > 0 ? `(${toasts.length}) Alert · PulseOps` : "PulseOps";
+    }
+  }, [toasts.length]);
 
   return (
     <div style={{ minHeight: "100vh", paddingTop: 64, background: "var(--bg, #090d08)" }}>
