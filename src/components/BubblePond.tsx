@@ -73,11 +73,23 @@ export default function BubblePond() {
         b.y += b.vy;
         b.x += b.vx + Math.sin(b.y * 0.02) * 0.25;
 
+        const grad = ctx.createRadialGradient(
+          b.x - b.r * 0.3,
+          b.y - b.r * 0.3,
+          b.r * 0.1,
+          b.x,
+          b.y,
+          b.r
+        );
+        grad.addColorStop(0, `rgba(255, 255, 255, ${b.alpha * 0.65})`);
+        grad.addColorStop(0.45, `rgba(${b.hue}, ${b.alpha * 0.3})`);
+        grad.addColorStop(1, `rgba(${b.hue}, ${b.alpha * 0.08})`);
+
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${b.hue}, ${b.alpha * 0.35})`;
+        ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = `rgba(${b.hue}, ${b.alpha})`;
+        ctx.strokeStyle = `rgba(${b.hue}, ${b.alpha * 0.85})`;
         ctx.lineWidth = 1;
         ctx.stroke();
 
